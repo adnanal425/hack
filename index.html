@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker Display for Frank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            margin: 0;
+        }
+        .terminal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 10;
+        }
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #00ff00;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .text-lines {
+            white-space: pre;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <p class="text-2xl mb-4">Initializing Frank's Cyber Vault...</p>
+        <div id="code-display" class="text-lines"></div>
+        <div class="cursor"></div>
+        <p id="timer" class="mt-8 text-lg">Time remaining: 60 seconds</p>
+    </div>
+
+    <script>
+        const codeLines = [
+            ">>> Scanning for vulnerabilities...",
+            ">>> Injecting payload...",
+            ">_< Frank is accessing your system",
+            ">>> Encrypting data streams...",
+            ">>> Breaching firewalls...",
+            ">>> Zero-day exploit initiated.",
+            ">>> Hello, world. You have been HACKED!",
+            ">>> Now displaying cyber landscape...",
+        ];
+
+        let currentLine = 0;
+        const display = document.getElementById('code-display');
+        const timerEl = document.getElementById('timer');
+        let timeLeft = 60;
+
+        // Simulate typing effect
+        function typeNextLine() {
+            if (currentLine < codeLines.length) {
+                display.textContent += codeLines[currentLine] + '\n';
+                currentLine++;
+                setTimeout(typeNextLine, 1000); // Type a line every second
+            } else {
+                // After typing, start countdown
+                startCountdown();
+            }
+        }
+
+        function startCountdown() {
+            const interval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = Time remaining: ${timeLeft} seconds;
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    // Reveal a fun message after 1 minute
+                    display.textContent += '\n>>> Access granted to Frank. Enjoy the matrix!\n>>> You can now refresh or close this tab.\n';
+                    timerEl.textContent = 'Hack complete! Welcome to the dark side.';
+                    // Optionally, redirect or end, but no trapping - user can close
+                }
+            }, 1000);
+        }
+
+        // Start the simulation
+        setTimeout(typeNextLine, 500);
+    </script>
+</body>
+</html>
+</content>
+</create_file>
